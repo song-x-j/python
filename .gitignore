@@ -1,0 +1,38 @@
+# 虚拟环境（181M，绝对不上传）
+venv/
+.venv/
+env/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# IDE 配置
+.idea/
+.vscode/
+
+# 数据库文件（含个人数据，不上传）
+*.db
+*.sqlite
+*.sqlite3
+
+# 导出的测试/临时文件
+*.log
+*.txt
+proxy_retry_out.txt
+
+# 图片素材（验证码/封面等，体积小但属测试产物）
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# WorkBuddy 工作数据
+.workbuddy/
+
+# 说明：只上传 DayXX 文件夹（在 git add 时按天数列出）
+
+# practice 是旧的独立git仓库，只传源码不传其内部git
+practice/.git/
+practice/.git_backup/
