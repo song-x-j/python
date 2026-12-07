@@ -1,0 +1,52 @@
+import sqlite3
+import time
+books=[]
+for i in range(10000):
+    books.append((f"书{i }",f"作者{i}",round(9.0+(i%10)*0.1,1)))
+conn=sqlite3.connect('sb.db')
+cur=conn.cursor()
+cur.execute("drop table if exists books")
+cur.execute("create table if not exists books (title TExt,author text,score text)")
+t1=time.time()
+for b in books:
+    cur.execute("insert into books values(?,?,?)",b)
+conn.commit()
+t2=time.time()
+print(f'时间{t2-t2:.2f}')
+cur.close()
+cur.close()
+conn=sqlite3.connect('sb.db')
+cur=conn.cursor()
+cur.execute("drop table if  exists  books ")
+cur.execute("create table if not exists books(title text ,author text,score real)")
+conn.commit()
+cur.execute("select count(*) from books")
+print(cur.fetchall())
+cur.close()
+cur.close()
+conn=sqlite3.connect('book_upsert.db')
+cur=conn.cursor()
+cur.execute("""create table if not exists books(title text primary key,author text,score real)  """)
+def upsert_books(title,author,score):
+    cur.execute(""" Insert into books(title,author,score) values(?,?,?)
+    ON conflict (title) do update set score=excluded.score,author=excluded.author
+    """,(title,author,score))#占位符需要的那三个空
+upsert_books("红楼梦",'曹雪芹',9.6)
+upsert_books('活着','余华',9.3)
+upsert_books("三体",'刘慈欣',9.7)
+conn.commit()
+cur.execute("select count(*) from books")
+print(f'插入后总数{cur.fetchone()[0]}')
+upsert_books("红楼梦", "曹雪芹", 9.8)
+upsert_books("三体", "刘慈欣", 9.6)
+upsert_books("平凡的世界", "路遥", 9.2)
+conn.commit()
+cur.execute("select count(*)from books")
+print(f"去重后总数:{cur.fetchone()[0]}")
+cur.execute("select title ,score from books where title='红楼梦'")
+print('红楼梦最新评分',cur.fetchone())
+cur.execute("select * from books order by score desc")
+for  row in cur.fetchall():
+    print("",row)
+cur.close()
+cur.close()
